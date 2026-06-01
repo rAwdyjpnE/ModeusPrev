@@ -4,7 +4,7 @@ export interface MockEvent {
   id: string;
   courseName: string;
   name: string;
-  start: string; // "08:30" etc.
+  start: string; 
   end: string;
   typeId: LessonType;
   roomName: string;
@@ -19,9 +19,9 @@ export interface MockModule {
   title: string;
   currentScore: string;
   finalScore: string;
-  attendance: number; // 0-1
-  absence: number; // 0-1
-  unknown: number; // 0-1
+  attendance: number; 
+  absence: number; 
+  unknown: number; 
 }
 
 export interface MockCourse {

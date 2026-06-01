@@ -10,17 +10,16 @@ import InteractiveFeatures from './components/InteractiveFeatures';
 import { VipProfile } from './types';
 
 export default function App() {
-  // Shared VIP config state. Toggling these immediately reflects on the PhoneSimulator!
+  
   const [vip, setVip] = useState<VipProfile>({
     displayVip: true,
-    avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200',
+    avatarUrl: 'https://i.ibb.co/XrZjPFTR/image.png',
     frameId: 'Sakura',
     avatarModerationStatus: 'pending'
   });
 
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
-  // Quick stats array
   const stats = [
     { value: '300+', label: 'Активных студентов ТюмГУ' },
     { value: '4.8 ★', label: 'Оценка студентов на отзывы' },
@@ -28,7 +27,6 @@ export default function App() {
     { value: '1.3.7', label: 'Стабильная текущая версия' }
   ];
 
-  // Comparisons table
   const comparisons = [
     { feature: 'Офлайн просмотр пар', web: false, app: true },
     { feature: 'Быстрый автолог по токенам', web: false, app: true },
@@ -40,12 +38,11 @@ export default function App() {
 
   return (
     <div id="home_landing" className="min-h-screen bg-[#f8fafc] text-[#1e293b] font-sans subtle-grid antialiased">
-      
-      {/* Banner / Floating Header */}
+
       <header className="sticky top-0 bg-white/90 backdrop-blur-md border-b border-blue-100/80 z-50">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            {/* Custom Brand Logo matching Bento template with rotating square inside */}
+            
             <div className="w-11 h-11 bg-gradient-to-br from-[#0275FF] to-[#00ABEB] shadow-lg shadow-blue-500/30 rounded-[14px] flex items-center justify-center shrink-0">
               <div className="w-4.5 h-4.5 border-2 border-white rotate-45"></div>
             </div>
@@ -82,14 +79,11 @@ export default function App() {
         </div>
       </header>
 
-      {/* Hero Section */}
       <section className="max-w-7xl mx-auto px-6 pt-12 pb-16 md:pt-20 lg:pt-24 flex flex-col lg:flex-row items-center gap-12 relative overflow-hidden">
-        
-        {/* Background blobs for premium layout */}
+
         <div className="absolute top-1/4 -left-32 w-96 h-96 bg-blue-100/20 blur-3xl rounded-full -z-10 animate-pulse"></div>
         <div className="absolute bottom-1/4 -right-16 w-80 h-80 bg-sky-200/20 blur-3xl rounded-full -z-10"></div>
 
-        {/* Hero Text */}
         <div className="flex-1 space-y-6 text-center lg:text-left">
           <div className="inline-block bg-[#0275FF]/10 border border-[#0275FF]/20 rounded-full px-5 py-2 text-[13px] font-black text-[#0275FF] tracking-wide shadow-sm">
             ⚡️ Намного лучше обычного сайта Modeus UTMN
@@ -106,7 +100,6 @@ export default function App() {
             Неофициальный клиент для студентов ТюмГУ. Забудьте о частой повторной авторизации и лагающих веб-страницах. Просматривайте пары офлайн в подвалах института без интернета!
           </p>
 
-          {/* Action Links */}
           <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
             <a 
               href="https://rawdyjpne.github.io/ModeusMobilePWA/" 
@@ -129,7 +122,6 @@ export default function App() {
             * Web PWA идеально адаптирован под iOS/Android; APK файл подготовлен специально под Android девайсы.
           </p>
 
-          {/* Quick Metrics */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-10 border-t border-slate-100">
             {stats.map((st, idx) => (
               <div key={idx} className="text-center lg:text-left">
@@ -141,9 +133,8 @@ export default function App() {
 
         </div>
 
-        {/* Visual Mock / Phone Frame side-by-side on desktop */}
         <div className="flex-1 w-full max-w-sm flex items-center justify-center relative">
-          {/* Accent decoration behind */}
+          
           <div className="absolute inset-0 bg-blue-500/5 rounded-full filter blur-3xl transform scale-110 -z-10"></div>
           
           <PhoneSimulator vip={vip} setVip={setVip} />
@@ -151,7 +142,6 @@ export default function App() {
 
       </section>
 
-      {/* Main Features Display Grid Section */}
       <section id="features" className="bg-white border-t border-b border-blue-100/50 py-20 relative">
         <div className="max-w-7xl mx-auto px-6 space-y-16">
           <div className="text-center space-y-4 max-w-2xl mx-auto">
@@ -170,7 +160,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* Interactive Simulator Section with custom presets */}
       <section id="simulator" className="py-20 bg-[#f8fafc]">
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
@@ -216,7 +205,6 @@ export default function App() {
               </li>
             </ul>
 
-            {/* Custom interactive dashboard on main page to control the phone config dynamically from desktop */}
             <div className="bg-white rounded-3xl p-5 border border-blue-100/50 text-left space-y-4 max-w-xl mx-auto lg:mx-0 shadow-sm">
               <span className="text-[10px] text-[#0275FF] font-bold tracking-widest block uppercase">Внешний пульт управления (VIP-Профиль)</span>
               
@@ -250,7 +238,6 @@ export default function App() {
 
           </div>
 
-          {/* Right column with the simulator centered */}
           <div className="lg:col-span-5 flex justify-center items-center">
             <PhoneSimulator vip={vip} setVip={setVip} />
           </div>
@@ -258,7 +245,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* Modeus Web VS Modeus Mobile Comparison Section */}
       <section id="comparison" className="bg-white py-20 border-t border-b border-blue-100/50">
         <div className="max-w-7xl mx-auto px-6 space-y-12">
           
@@ -304,7 +290,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* FAQ Section */}
       <section id="faq" className="py-20 bg-[#f8fafc]">
         <div className="max-w-4xl mx-auto px-6 space-y-12">
           
@@ -368,7 +353,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* Support & Project Info Section */}
       <section id="support" className="bg-white py-20 border-t border-blue-100/40">
         <div className="max-w-4xl mx-auto px-6 text-center space-y-10">
           
@@ -383,7 +367,6 @@ export default function App() {
             </p>
           </div>
 
-          {/* Donation info card */}
           <div className="bg-slate-50 rounded-3xl p-6 border border-slate-100 max-w-lg mx-auto text-left gap-4 flex flex-col sm:flex-row items-center justify-between">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
@@ -416,7 +399,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* Footer */}
       <footer className="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-sm">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">

@@ -7,8 +7,7 @@ import {
 export default function InteractiveFeatures() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-6 gap-6">
-      
-      {/* Bento Item 1: Умное расписание (Large width cell) */}
+
       <motion.div
         whileHover={{ y: -6, transition: { duration: 0.2 } }}
         className="md:col-span-4 bg-white rounded-3xl p-7 sm:p-8 border border-blue-100/50 hover:border-[#0275FF]/40 shadow-[0_4px_20px_rgba(0,85,164,0.02)] hover:shadow-[0_12px_30px_rgba(0,85,164,0.06)] transition-all flex flex-col md:flex-row justify-between gap-6"
@@ -35,7 +34,6 @@ export default function InteractiveFeatures() {
           </div>
         </div>
 
-        {/* Decorative mini agenda block inside the bento cell */}
         <div className="w-full md:w-48 bg-slate-50 rounded-2xl p-4 border border-slate-100/80 flex flex-col justify-between shrink-0">
           <div className="flex justify-between items-center mb-3">
             <span className="text-[10px] font-bold text-slate-400 font-mono">ПН, 01 ИЮНЯ</span>
@@ -54,7 +52,6 @@ export default function InteractiveFeatures() {
         </div>
       </motion.div>
 
-      {/* Bento Item 2: Успеваемость БРС (Compact cell) */}
       <motion.div
         whileHover={{ y: -6, transition: { duration: 0.2 } }}
         className="md:col-span-2 bg-white rounded-3xl p-7 border border-blue-100/50 hover:border-[#0275FF]/40 shadow-[0_4px_20px_rgba(0,85,164,0.02)] hover:shadow-[0_12px_30px_rgba(0,85,164,0.06)] transition-all flex flex-col justify-between"
@@ -81,7 +78,6 @@ export default function InteractiveFeatures() {
         </div>
       </motion.div>
 
-      {/* Bento Item 3: Оффлайн режим (Corporate Colored cell matching HTML style) */}
       <motion.div
         whileHover={{ y: -6, transition: { duration: 0.2 } }}
         className="md:col-span-3 bg-[#0275FF] text-white rounded-3xl p-7 hover:shadow-[0_12px_24px_rgba(0,85,164,0.25)] transition-all flex flex-col justify-between"
@@ -108,7 +104,6 @@ export default function InteractiveFeatures() {
         </div>
       </motion.div>
 
-      {/* Bento Item 4: Отзывы о преподавателях (Medium Width cell) */}
       <motion.div
         whileHover={{ y: -6, transition: { duration: 0.2 } }}
         className="md:col-span-3 bg-white rounded-3xl p-7 border border-blue-100/50 hover:border-[#0275FF]/40 shadow-[0_4px_20px_rgba(0,85,164,0.02)] hover:shadow-[0_12px_30px_rgba(0,85,164,0.06)] transition-all flex flex-col justify-between"
@@ -135,7 +130,6 @@ export default function InteractiveFeatures() {
         </div>
       </motion.div>
 
-      {/* Bento Item 5: Корпуса & Локации (Compact cell) */}
       <motion.div
         whileHover={{ y: -6, transition: { duration: 0.2 } }}
         className="md:col-span-2 bg-white rounded-3xl p-7 border border-blue-100/50 hover:border-[#0275FF]/40 shadow-[0_4px_20px_rgba(0,85,164,0.02)] hover:shadow-[0_12px_30px_rgba(0,85,164,0.06)] transition-all flex flex-col justify-between"
@@ -159,7 +153,6 @@ export default function InteractiveFeatures() {
         <div className="text-[10px] text-[#0275FF] font-extrabold mt-4">Интеграция с картами</div>
       </motion.div>
 
-      {/* Bento Item 6: Кастомизация & VIP (Wider cell) */}
       <motion.div
         whileHover={{ y: -6, transition: { duration: 0.2 } }}
         className="md:col-span-4 bg-white rounded-3xl p-7 sm:p-8 border border-blue-100/50 hover:border-[#0275FF]/40 shadow-[0_4px_20px_rgba(0,85,164,0.02)] hover:shadow-[0_12px_30px_rgba(0,85,164,0.06)] transition-all flex flex-col md:flex-row justify-between gap-6"
@@ -182,7 +175,6 @@ export default function InteractiveFeatures() {
           <div className="text-[11px] text-slate-400 font-medium">Рамки: Золото, Сакура, Кибер-Неон</div>
         </div>
 
-        {/* Decorative dynamic frames mock */}
         <div className="flex items-center justify-center gap-4 bg-slate-50 rounded-2xl p-4 border border-slate-100/80 shrink-0">
           <div className="relative">
             <div className="w-14 h-14 rounded-full border-4 border-amber-400 ring-4 ring-amber-200 p-0.5 bg-slate-200">

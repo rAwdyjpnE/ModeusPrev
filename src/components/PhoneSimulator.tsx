@@ -15,21 +15,19 @@ interface PhoneSimulatorProps {
 }
 
 export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
-  // Mobile active tab: 0 (Schedule), 1 (Grades), 2 (Electives), 3 (Reviews), 4 (Profile)
+  
   const [activeTab, setActiveTab] = useState<number>(0);
   const [isEditingProfile, setIsEditingProfile] = useState<boolean>(false);
   const [profileName, setProfileName] = useState<string>('Артемов Алексей Сергеевич');
   const [profileMajor, setProfileMajor] = useState<string>('09.03.02 Информационные системы и технологии');
   const [darkModeActive, setDarkModeActive] = useState<boolean>(false);
-  const [selectedDate, setSelectedDate] = useState<string>('25.09.2025'); // Вс
+  const [selectedDate, setSelectedDate] = useState<string>('25.09.2025'); 
   const [selectedEvent, setSelectedEvent] = useState<MockEvent | null>(null);
 
-  // Search students and friends states
   const [searchStudentsActive, setSearchStudentsActive] = useState<boolean>(false);
   const [studentSearchInput, setStudentSearchInput] = useState<string>('');
   const [studentsList, setStudentsList] = useState<any[]>(mockSearchStudents);
-  
-  // Custom expandable blocks in "Информация о паре"
+
   const [studentsExpanded, setStudentsExpanded] = useState<boolean>(true);
   const [notesExpanded, setNotesExpanded] = useState<boolean>(true);
   const [studentInGroupSearch, setStudentInGroupSearch] = useState<string>('');
@@ -40,17 +38,14 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
   });
   const [saveNoteSuccess, setSaveNoteSuccess] = useState<boolean>(false);
   const [isCalendarExpanded, setIsCalendarExpanded] = useState<boolean>(false);
-  
-  // Electives sub-states
+
   const [selectedCampaign, setSelectedCampaign] = useState<string | null>(null);
   const [enrolledGroups, setEnrolledGroups] = useState<Record<string, string>>({});
   const [selectedElectiveGroup, setSelectedElectiveGroup] = useState<any | null>(null);
 
-  // Grades states
   const [selectedCourse, setSelectedCourse] = useState<MockCourse | null>(null);
   const [selectedSemester, setSelectedSemester] = useState<string>('Весенний семестр 2026 (09.02.2026-05.07.2026)');
 
-  // Reviews states
   const [searchTeacherQuery, setSearchTeacherQuery] = useState<string>('');
   const [selectedTeacher, setSelectedTeacher] = useState<MockTeacher | null>(null);
   const [isReviewSheetOpen, setIsReviewSheetOpen] = useState<boolean>(false);
@@ -58,7 +53,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
   const [newComment, setNewComment] = useState<string>('');
   const [votedTags, setVotedTags] = useState<string[]>([]);
 
-  // Simulation time
   const [simTime, setSimTime] = useState<string>('09:41');
 
   useEffect(() => {
@@ -77,7 +71,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
     setStudentsList(prev => prev.map(s => s.id === id ? { ...s, isFriend: !s.isFriend } : s));
   };
 
-  // Helper date lists & calculations
   const getDayFromDate = (dateStr: string) => {
     const parts = dateStr.split('.');
     return parseInt(parts[0], 10);
@@ -185,16 +178,14 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
 
   return (
     <div className="relative mx-auto w-full max-w-[340px] aspect-[9/18] rounded-[48px] bg-slate-900 p-3 shadow-2xl border-4 border-slate-800 ring-12 ring-slate-950/20 select-none">
-      {/* Speaker Bar & Camera Hole */}
+      
       <div className="absolute top-5 left-1/2 -translate-x-1/2 w-32 h-5 bg-slate-950 rounded-2xl flex items-center justify-between px-4 z-40">
         <div className="w-12 h-1 bg-slate-800 rounded-full"></div>
         <div className="w-2 h-2 bg-slate-900 rounded-full border border-slate-800"></div>
       </div>
 
-      {/* Screen Frame */}
       <div className="w-full h-full rounded-[38px] bg-slate-50 overflow-hidden relative flex flex-col font-sans text-slate-800">
-        
-        {/* Status Bar */}
+
         <div className="bg-[#0275FF] text-white pt-6 pb-2 px-6 flex items-center justify-between text-xs font-semibold z-30 shrink-0">
           <span>{simTime}</span>
           <div className="flex items-center gap-1.5">
@@ -204,16 +195,14 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
           </div>
         </div>
 
-        {/* Content Panel */}
         <div className="flex-1 overflow-y-auto overflow-x-hidden relative bg-slate-50">
-          
-          {/* TAB 0: SCHEDULE */}
+
           {activeTab === 0 && (
             <div className="flex flex-col h-full bg-[#f8fafc]">
               {selectedEvent ? (
-                /* SCREEN 1: FULL PAIR VIEW ("Информация о паре") */
+                
                 <div className="flex flex-col h-full bg-slate-50 relative pb-20">
-                  {/* Top Bar Navigation */}
+                  
                   <div className="bg-white border-b border-slate-100 px-4 py-3 flex items-center justify-between sticky top-0 z-10 shadow-xs">
                     <button 
                       onClick={() => setSelectedEvent(null)}
@@ -225,7 +214,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                     <span className="font-sans font-black text-[13.5px] text-slate-800 flex-1 text-center pr-6 uppercase tracking-wider">Информация о паре</span>
                   </div>
 
-                  {/* Header Event Details */}
                   <div className="bg-white px-5 py-4 border-b border-slate-100 shrink-0 shadow-3xs flex flex-col justify-start text-left">
                     <h2 className="font-sans font-[900] text-[19px] text-slate-800 leading-tight tracking-tight">
                       {selectedEvent.courseName}
@@ -235,17 +223,15 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                     </p>
                   </div>
 
-                  {/* Accordion and Card Container */}
                   <div className="p-4 flex-1 overflow-y-auto space-y-3.5 scrollbar-thin">
-                    
-                    {/* Card: Преподаватели */}
+
                     <div 
                       onClick={() => {
                         const matchedTeach = mockTeachers.find(t => 
                           t.fullName.toLowerCase().includes(selectedEvent.teacherName.toLowerCase())
                         ) || mockTeachers[0];
                         setSelectedTeacher(matchedTeach);
-                        setActiveTab(3); // Jump to Reviews
+                        setActiveTab(3); 
                         setSelectedEvent(null);
                       }}
                       className="bg-white rounded-[20px] p-4 border border-slate-100/90 shadow-2xs hover:border-slate-200 cursor-pointer transition-all active:scale-[0.99] text-left flex justify-between items-center"
@@ -263,7 +249,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                       </div>
                     </div>
 
-                    {/* Card: Место и время */}
                     <div 
                       className="bg-white rounded-[20px] p-4 border border-slate-100/90 shadow-2xs space-y-3 border-l-4 text-left transition-all" 
                       style={{ borderLeftColor: getBorderColor(selectedEvent.typeId) }}
@@ -300,7 +285,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                       </div>
                     </div>
 
-                    {/* Collapsible Card: Обучающиеся */}
                     <div className="bg-white rounded-[20px] border border-slate-100/90 overflow-hidden shadow-2xs flex flex-col">
                       <button 
                         onClick={() => setStudentsExpanded(!studentsExpanded)}
@@ -327,7 +311,7 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
 
                         return (
                           <div className="p-3.5 space-y-3.5 flex flex-col text-left">
-                            {/* Search box and pagination controls */}
+                            
                             <div className="flex gap-2 items-center justify-between">
                               <div className="relative flex-1 flex items-center bg-slate-50 border border-slate-100/70 rounded-[12px] px-2.5 py-1.5 text-slate-600">
                                 <Search className="w-3.5 h-3.5 text-slate-400 mr-1.5 shrink-0" />
@@ -366,7 +350,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                               </div>
                             </div>
 
-                            {/* List of members with category groupings matching Screenshot #1! */}
                             <div className="space-y-4 max-h-[300px] overflow-y-auto pr-0.5">
                               {paginatedList.length === 0 ? (
                                 <p className="text-[11px] text-slate-400 text-center py-4 font-sans font-semibold">Ничего не найдено</p>
@@ -438,7 +421,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                       })()}
                     </div>
 
-                    {/* Collapsible Card: Заметки */}
                     <div className="bg-white rounded-[20px] border border-slate-100/90 overflow-hidden shadow-2xs flex flex-col text-left">
                       <button 
                         onClick={() => setNotesExpanded(!notesExpanded)}
@@ -504,7 +486,7 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                   </div>
                 </div>
               ) : searchStudentsActive ? (
-                /* SCREEN 2: HIGH FIDELITY STUDENTS DIRECT SEARCH LIST */
+                
                 <div className="flex flex-col h-full bg-slate-50 pb-20">
                   <div className="bg-white px-4 pb-3 pt-4 shrink-0 shadow-sm border-b border-slate-100 z-10">
                     <div className="flex items-center gap-3">
@@ -531,7 +513,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                     </div>
                   </div>
 
-                  {/* Results list */}
                   <div className="p-3.5 space-y-3 overflow-y-auto flex-1 text-left">
                     <span className="text-[9px] text-slate-400 font-extrabold tracking-widest block uppercase px-1 mb-1">
                       НАЙДЕНО ПО ЗАПРОСУ ({studentsList.filter(s => s.fullName.toLowerCase().includes(studentSearchInput.toLowerCase())).length})
@@ -549,7 +530,7 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                               animate={{ opacity: 1, y: 0 }}
                               className="bg-white rounded-[20px] border border-slate-100 shadow-xs overflow-hidden flex transition-all hover:shadow-xs"
                             >
-                              {/* Avatar and Info Block */}
+                              
                               <div className="p-3.5 flex-1 min-w-0 flex gap-3 text-left">
                                 <div className={`w-9 h-9 rounded-full flex items-center justify-center font-extrabold text-[11.5px] shrink-0 border border-slate-100 relative ${stud.avatarColor || 'bg-slate-100 text-slate-600'}`}>
                                   {stud.fullName[0]}
@@ -569,7 +550,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                                 </div>
                               </div>
 
-                              {/* Swipe hint */}
                               <div className="flex items-center justify-center pr-4">
                                 <span className="text-[8px] text-slate-300 font-bold uppercase tracking-wider flex items-center gap-1">
                                   <ChevronLeft className="w-3 h-3 text-slate-300" />
@@ -584,12 +564,12 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                   </div>
                 </div>
               ) : (
-                /* SCREEN 3: STANDARD HIGH FIDELITY UPGRADED CALENDAR VIEW */
+                
                 <div className="flex flex-col h-full bg-white select-none">
-                  {/* Clean White Floating Header Navigation */}
+                  
                   <div className="px-4.5 pt-4 pb-2 bg-white shrink-0">
                     <div className="flex items-center justify-between bg-white border border-slate-200 shadow-xs rounded-full py-2 px-3.5">
-                      {/* Left Chevron Week Navigation button */}
+                      
                       <button 
                         onClick={handlePrevWeek}
                         className="p-1.5 hover:bg-slate-50 text-slate-800 hover:text-[#0275FF] active:scale-95 rounded-full transition-all flex items-center justify-center shrink-0"
@@ -598,12 +578,10 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                         <ChevronLeft className="w-5 h-5 stroke-[2.7]" />
                       </button>
 
-                      {/* Dynamic week range display */}
                       <span className="text-[12px] font-sans font-black text-slate-800 tracking-tight">
                         {getWeekRangeString(selectedDate)}
                       </span>
 
-                      {/* Right controls: chevron + separator + search glass */}
                       <div className="flex items-center gap-1 shrink-0">
                         <button 
                           onClick={handleNextWeek}
@@ -626,10 +604,9 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                     </div>
                   </div>
 
-                  {/* Expandable/Collapsible Calendar Segment */}
                   <div className="px-5 pb-4.5 pt-2 shrink-0 bg-white transition-all duration-300">
                     {isCalendarExpanded ? (
-                      /* MONTHLY CALENDAR GRID */
+                      
                       <motion.div 
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
@@ -644,7 +621,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                           </span>
                         </div>
 
-                        {/* Days Abbreviations Row */}
                         <div className="grid grid-cols-7 text-center text-[10px] font-black uppercase text-slate-400 tracking-wider">
                           <span>ПН</span>
                           <span>ВТ</span>
@@ -655,7 +631,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                           <span>ВС</span>
                         </div>
 
-                        {/* 30 Days Grid for June 2026 */}
                         <div className="grid grid-cols-7 gap-y-2.5 justify-items-center">
                           {Array.from({ length: 30 }, (_, i) => {
                             const dayNum = i + 1;
@@ -693,7 +668,7 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                         </div>
                       </motion.div>
                     ) : (
-                      /* STANDARD WEEK DAY SLIDER (White background cards) */
+                      
                       <div className="grid grid-cols-7 gap-1.5 justify-items-center">
                         {getWeekDays(selectedDate).map((date) => {
                           const isSelected = selectedDate === date.key;
@@ -728,7 +703,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                     )}
                   </div>
 
-                  {/* Premium Charcoal Selected Date Accordion Band */}
                   <button 
                     onClick={() => setIsCalendarExpanded(!isCalendarExpanded)}
                     className="w-full bg-[#343434] hover:bg-[#3d3d3d] transition-colors py-3 px-[18px] flex items-center justify-between text-white shrink-0 shadow-sm"
@@ -742,7 +716,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                     <ChevronDown className={`w-4 h-4 text-white/90 transition-transform duration-300 ${isCalendarExpanded ? 'rotate-180 text-emerald-400' : ''}`} />
                   </button>
 
-                  {/* Event card list with high-fidelity indicators and layout */}
                   <div className="flex-1 px-4.5 pb-20 space-y-3.5 overflow-y-auto pt-4 bg-[#f8fafc]">
                     {getFilteredEvents().length > 0 ? (
                       getFilteredEvents().map((ev) => (
@@ -753,16 +726,15 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                           onClick={() => setSelectedEvent(ev)}
                           className="relative bg-white rounded-[24px] shadow-sm hover:shadow-md cursor-pointer overflow-hidden transform hover:-translate-y-0.5 transition-all duration-200 border border-slate-100/70 flex text-left pl-5 pr-5 py-4.5"
                         >
-                          {/* Accent left outline pill styled perfectly like the screenshot */}
+                          
                           <div className={`absolute left-0 top-0 bottom-0 w-1.5 
                             ${ev.typeId === 'LECT' ? 'bg-[#67E275]' : ''}
                             ${ev.typeId === 'SEMI' ? 'bg-[#477AFA]' : ''}
                             ${ev.typeId === 'LAB' ? 'bg-[#FCB231]' : ''}
                           `}></div>
 
-                          {/* Card Content body */}
                           <div className="flex-1 min-w-0">
-                            {/* Time badge in capsule */}
+                            
                             <div className="inline-flex items-center gap-1.5 bg-[#f1f5f9]/80 px-3 py-1 rounded-full text-slate-600 font-bold font-mono text-[11px] mb-2.5">
                               <Clock className="w-3.5 h-3.5 text-[#0275FF]" />
                               {ev.start} - {ev.end}
@@ -801,7 +773,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
             </div>
           )}
 
-          {/* TAB 1: BRS GRADES */}
           {activeTab === 1 && (
             <div className="flex flex-col h-full">
               <div className="bg-gradient-to-b from-[#0275FF] to-[#00448a] text-white px-4 pb-5 pt-2 rounded-b-3xl shadow-md shrink-0">
@@ -811,7 +782,7 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                     <Award className="w-4 h-4 text-white" />
                   </div>
                 </div>
-                {/* Semester dropdown emulator */}
+                
                 <div className="relative bg-white/10 rounded-full px-3 py-2 text-xs backdrop-blur-md font-medium text-white flex items-center justify-between cursor-pointer">
                   <span className="truncate max-w-[200px]">{selectedSemester}</span>
                   <Sliders className="w-3 h-3 shrink-0 ml-1.5 text-white/80" />
@@ -843,7 +814,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                     </div>
                   </div>
 
-                  {/* Modules list */}
                   <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Модули</h4>
                   <div className="space-y-3">
                     {selectedCourse.modules.map(mod => (
@@ -852,14 +822,14 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                           <h5 className="font-semibold text-xs text-slate-700">{mod.title}</h5>
                           <span className="font-display font-bold text-xs text-[#0275FF]">{mod.currentScore} / {mod.finalScore}</span>
                         </div>
-                        {/* Progress bar mock */}
+                        
                         <div className="w-full bg-slate-100 rounded-full h-1.5 mb-3 overflow-hidden">
                           <div 
                             className="bg-[#0275FF] h-1.5 rounded-full"
                             style={{ width: `${(parseFloat(mod.currentScore) / parseFloat(mod.finalScore)) * 100}%` }}
                           ></div>
                         </div>
-                        {/* Attendance tags emulating Dart widget */}
+                        
                         <div className="flex gap-2">
                           <span className="text-[9px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">П: {(mod.attendance*100).toFixed(0)}%</span>
                           <span className="text-[9px] font-extrabold text-rose-600 bg-rose-50 px-2 py-0.5 rounded">Н: {(mod.absence*100).toFixed(0)}%</span>
@@ -870,7 +840,7 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                 </div>
               ) : (
                 <div className="p-4 pb-20 space-y-3">
-                  {/* Summary card */}
+                  
                   <div className="bg-blue-50 border border-blue-100 rounded-3xl p-4 flex justify-between items-center">
                     <div>
                       <h4 className="text-xs text-slate-500 font-semibold mb-1">Средний балл БРС</h4>
@@ -913,7 +883,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
             </div>
           )}
 
-          {/* TAB 2: ELECTIVES */}
           {activeTab === 2 && (
             <div className="flex flex-col h-full font-sans text-slate-800">
               {selectedCampaign ? (
@@ -936,8 +905,7 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                   </div>
 
                   <h4 className="text-[10px] pr-1 font-black text-slate-400 uppercase tracking-widest text-left pl-1">Доступные группы</h4>
-                  
-                  {/* Group items */}
+
                   {[
                     { id: 'g1', name: 'Группа 1 (Бабанов И.И.)', spots: '24/24', isFull: true, hasConflict: true },
                     { id: 'g2', name: 'Группа 2 (Чемезов М.А.)', spots: '18/24', isFull: false, hasConflict: false },
@@ -1004,7 +972,7 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                 </div>
               ) : (
                 <div className="p-4 pb-20 space-y-3.5 text-left">
-                  {/* List of active campaigns */}
+                  
                   {[
                     { id: 'c_1', title: 'Выбор майноров 3 курс', date: '01.06.26 - 15.06.26', status: 'available', spots: 'Доступна', color: 'bg-emerald-500' },
                     { id: 'c_2', title: 'Общеуниверситетские дисциплины', date: '10.05.26 - 29.05.26', status: 'completed', spots: 'Завершена', color: 'bg-slate-400' }
@@ -1043,7 +1011,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
             </div>
           )}
 
-          {/* TAB 3: REVIEWS */}
           {activeTab === 3 && (
             <div className="flex flex-col h-full font-sans text-slate-800">
               {!selectedTeacher && (
@@ -1054,8 +1021,7 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                       <MessageSquare className="w-4 h-4 text-white" />
                     </div>
                   </div>
-                  
-                  {/* Search bar emulator */}
+
                   <div className="relative flex items-center bg-white rounded-full px-3 py-1.5 shadow-sm text-slate-700">
                     <Search className="w-4 h-4 text-slate-400 mr-2 shrink-0" />
                     <input
@@ -1110,7 +1076,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                     </div>
                   </div>
 
-                  {/* Qualities chips */}
                   <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-2">Качества</h4>
                   <div className="flex flex-wrap gap-1.5">
                     {selectedTeacher.qualities.map((qual, qIdx) => (
@@ -1125,7 +1090,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                     ))}
                   </div>
 
-                  {/* Comments */}
                   <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-2">Мнения студентов</h4>
                   <div className="space-y-3">
                     {selectedTeacher.reviews.map(rev => (
@@ -1176,13 +1140,12 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
             </div>
           )}
 
-          {/* TAB 4: PROFILE */}
           {activeTab === 4 && (
             <div className="flex flex-col h-full bg-[#f8fafc] font-sans text-slate-800 pb-20 overflow-y-auto">
-              {/* Profile Card exactly as requested */}
+              
               <div className="bg-gradient-to-r from-[#00A4E4] to-[#008AE4] text-white p-5 rounded-[24px] shadow-sm flex items-center justify-between mx-4.5 mt-4 text-left relative">
                 <div className="flex items-center gap-3.5 min-w-0">
-                  {/* Avatar wrapper */}
+                  
                   <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center shrink-0 shadow-xs relative overflow-hidden">
                     {vip.avatarUrl ? (
                       <img 
@@ -1192,15 +1155,14 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                       />
                     ) : (
                       <div className="w-full h-full bg-white flex items-center justify-center">
-                        {/* Beautiful user standard profile silhouette */}
+                        
                         <svg className="w-10 h-10 text-sky-400" viewBox="0 0 24 24" fill="currentColor">
                           <path fillRule="evenodd" d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.75 19.5a8.25 8.25 0 0116.5 0v.75H3.75v-.75z" clipRule="evenodd" />
                         </svg>
                       </div>
                     )}
                   </div>
-                  
-                  {/* Text Information */}
+
                   <div className="min-w-0 pr-1 shrink-0 flex-1">
                     {isEditingProfile ? (
                       <div className="space-y-1.5 py-1 text-slate-800">
@@ -1233,7 +1195,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                   </div>
                 </div>
 
-                {/* Pencil Edit Icon */}
                 <button 
                   type="button"
                   onClick={() => setIsEditingProfile(!isEditingProfile)}
@@ -1247,13 +1208,10 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                 </button>
               </div>
 
-              {/* Menu listings */}
               <div className="px-4.5 mt-4 space-y-4 text-left">
-                
-                {/* Main Settings Card */}
+
                 <div className="bg-white rounded-[24px] border border-slate-100/90 shadow-3xs overflow-hidden divide-y divide-slate-100/80">
-                  
-                  {/* Item 1: My Account */}
+
                   <div className="p-3.5 flex items-center justify-between hover:bg-slate-50/50 cursor-pointer transition-colors text-left">
                     <div className="flex items-center gap-3.5">
                       <div className="w-9 h-9 rounded-full bg-indigo-50/80 text-indigo-500 flex items-center justify-center shrink-0">
@@ -1267,7 +1225,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                     <ChevronRight className="w-4 h-4 text-slate-300" />
                   </div>
 
-                  {/* Item 2: Language */}
                   <div className="p-3.5 flex items-center justify-between hover:bg-slate-50/50 cursor-pointer transition-colors text-left">
                     <div className="flex items-center gap-3.5">
                       <div className="w-9 h-9 rounded-full bg-blue-50/80 text-blue-500 flex items-center justify-center shrink-0">
@@ -1281,7 +1238,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                     <ChevronRight className="w-4 h-4 text-slate-300" />
                   </div>
 
-                  {/* Item 3: Dark Theme */}
                   <div className="p-3.5 flex items-center justify-between hover:bg-slate-50/50 cursor-pointer transition-colors text-left">
                     <div className="flex items-center gap-3.5">
                       <div className="w-9 h-9 rounded-full bg-slate-50/80 text-slate-500 flex items-center justify-center shrink-0">
@@ -1292,8 +1248,7 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                         <span className="text-[10px] text-slate-400 block mt-0.5">Turn on dark mode</span>
                       </div>
                     </div>
-                    
-                    {/* Custom Toggle Switch */}
+
                     <button 
                       type="button"
                       onClick={() => setDarkModeActive(!darkModeActive)}
@@ -1303,7 +1258,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                     </button>
                   </div>
 
-                  {/* Item 4: Update */}
                   <div className="p-3.5 flex items-center justify-between hover:bg-slate-50/50 cursor-pointer transition-colors text-left">
                     <div className="flex items-center gap-3.5">
                       <div className="w-9 h-9 rounded-full bg-blue-50/80 text-blue-600 flex items-center justify-center shrink-0 relative">
@@ -1318,7 +1272,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                     <ChevronRight className="w-4 h-4 text-slate-300" />
                   </div>
 
-                  {/* Item 5: Log out */}
                   <div className="p-3.5 flex items-center justify-between hover:bg-rose-50/20 cursor-pointer transition-colors text-left">
                     <div className="flex items-center gap-3.5">
                       <div className="w-9 h-9 rounded-full bg-red-50 text-red-500 flex items-center justify-center shrink-0">
@@ -1334,16 +1287,13 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
 
                 </div>
 
-                {/* More header */}
                 <div>
                   <h4 className="font-sans font-black text-[11px] uppercase tracking-widest text-[#8A8A8F] text-left pl-1 mt-4.5 mb-2">
                     More
                   </h4>
-                  
-                  {/* More settings group */}
+
                   <div className="bg-white rounded-[24px] border border-slate-100/90 shadow-3xs overflow-hidden divide-y divide-slate-100/80">
-                    
-                    {/* Item 1: Help & Support */}
+
                     <div className="p-3.5 flex items-center justify-between hover:bg-slate-50/50 cursor-pointer transition-colors text-left">
                       <div className="flex items-center gap-3.5">
                         <div className="w-9 h-9 rounded-full bg-indigo-50/80 text-indigo-500 flex items-center justify-center shrink-0">
@@ -1356,7 +1306,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                       <ChevronRight className="w-4 h-4 text-slate-300" />
                     </div>
 
-                    {/* Item 2: About App */}
                     <div className="p-3.5 flex items-center justify-between hover:bg-slate-50/50 cursor-pointer transition-colors text-left">
                       <div className="flex items-center gap-3.5">
                         <div className="w-9 h-9 rounded-full bg-rose-50/80 text-rose-500 flex items-center justify-center shrink-0">
@@ -1378,7 +1327,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
 
         </div>
 
-        {/* Dynamic event drawer modal inside simulated screen */}
         <AnimatePresence>
           {selectedEvent && activeTab !== 0 && (
             <motion.div 
@@ -1387,7 +1335,7 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
               exit={{ opacity: 0 }}
               className="absolute inset-0 bg-black/40 z-40 flex flex-col justify-end"
             >
-              {/* Sheet container */}
+              
               <motion.div
                 initial={{ y: 200 }}
                 animate={{ y: 0 }}
@@ -1435,8 +1383,7 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
 
                 <div className="border-t border-slate-100 pt-3">
                   <h5 className="font-semibold text-xs text-slate-400 uppercase tracking-widest mb-2.5">Обучающиеся в группе</h5>
-                  
-                  {/* Students simulator */}
+
                   <div className="space-y-2 max-h-36 overflow-y-auto">
                     {mockSearchStudents.map((stud) => (
                       <div key={stud.id} className="flex gap-2 items-center">
@@ -1459,7 +1406,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
           )}
         </AnimatePresence>
 
-        {/* Review entry simulated overlay sheet */}
         <AnimatePresence>
           {isReviewSheetOpen && selectedTeacher && (
             <motion.div 
@@ -1468,7 +1414,7 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
               exit={{ opacity: 0 }}
               className="absolute inset-0 bg-black/40 z-40 flex flex-col justify-end"
             >
-              {/* Form container */}
+              
               <motion.div
                 initial={{ y: 200 }}
                 animate={{ y: 0 }}
@@ -1490,7 +1436,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                   <span className="text-xs font-semibold text-slate-800 leading-snug block">{selectedTeacher.fullName}</span>
                 </div>
 
-                {/* Score Stars */}
                 <div>
                   <span className="text-[10px] text-slate-400 font-bold block uppercase mb-1.5">Рейтинг</span>
                   <div className="flex gap-1.5">
@@ -1508,7 +1453,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                   </div>
                 </div>
 
-                {/* Quality list checkmarks */}
                 <div>
                   <span className="text-[10px] text-slate-400 font-bold block uppercase mb-1.5">Качества преподавателя</span>
                   <div className="flex flex-wrap gap-1.5">
@@ -1537,7 +1481,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                   </div>
                 </div>
 
-                {/* Written review comment */}
                 <div>
                   <span className="text-[10px] text-slate-400 font-bold block uppercase mb-1">Отзыв</span>
                   <textarea
@@ -1549,7 +1492,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
                   />
                 </div>
 
-                {/* Submit button inside mock */}
                 <button
                   onClick={() => {
                     if (newComment.trim().length === 0) return;
@@ -1583,7 +1525,6 @@ export default function PhoneSimulator({ vip, setVip }: PhoneSimulatorProps) {
           )}
         </AnimatePresence>
 
-        {/* Bottom Nav emulator exactly matching the Dart widgets! */}
         <div className="absolute bottom-0 left-0 right-0 bg-white border-t border-[#E0E0E0] py-1.5 flex justify-around items-center z-30 shrink-0">
           
           <button 
